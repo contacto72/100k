@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>$100K Argentina — IEC</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violeta: #7424F5;
+    --flox: #BB58FF;
+    --indigo: #47006A;
+    --pale: #ECDFF7;
+    --dark: #08000F;
+    --green: #00E676;
+    --amber: #FFB300;
+    --blue: #4FC3F7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#000;
+    font-family:'DM Sans',sans-serif;
+    color:#fff;
+    overflow:hidden;
+    width:1280px;
+    height:720px;
+  }
+
+  /* ── SLIDES ── */
+  .slide {
+    position:absolute; inset:0;
+    display:none;
+    width:1280px; height:720px;
+    background:var(--dark);
+    overflow:hidden;
+  }
+  .slide.active { display:flex; }
+
+  .grid-lines {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(116,36,245,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(116,36,245,0.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    pointer-events:none;
+  }
+  .glow-tr {
+    position:absolute; top:-180px; right:-180px;
+    width:500px; height:500px;
+    background:radial-gradient(circle, rgba(116,36,245,0.22) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .glow-bl {
+    position:absolute; bottom:-160px; left:-120px;
+    width:420px; height:420px;
+    background:radial-gradient(circle, rgba(71,0,106,0.28) 0%, transparent 70%);
+    pointer-events:none;
+  }
+
+  .marca {
+    position:absolute; bottom:22px; right:28px;
+    font-family:'Poppins',sans-serif;
+    font-size:12px; font-weight:700;
+    color:rgba(187,88,255,0.45);
+    letter-spacing:0.06em;
+  }
+
+  .eyebrow {
+    font-family:'Poppins',sans-serif;
+    font-size:11px; font-weight:700;
+    letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--flox); margin-bottom:10px;
+  }
+
+  /* ── SLIDE ENTRADA ANIM ── */
+  .slide.active .anim { animation: fadeUp 0.32s ease both; }
+  .slide.active .anim:nth-child(2){animation-delay:.07s}
+  .slide.active .anim:nth-child(3){animation-delay:.13s}
+  .slide.active .anim:nth-child(4){animation-delay:.19s}
+  .slide.active .anim:nth-child(5){animation-delay:.25s}
+  @keyframes fadeUp {
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* ══════════════════════════
+     SLIDE 0 — PORTADA
+  ══════════════════════════ */
+  #s0 { flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:60px; }
+  #s0 .big { font-family:'Poppins',sans-serif; font-size:100px; font-weight:900; line-height:1;
+    background:linear-gradient(135deg,#fff 30%,var(--flox));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:10px; }
+  #s0 .sub { font-family:'Poppins',sans-serif; font-size:24px; font-weight:600; color:var(--pale); margin-bottom:36px; }
+  .opt-row { display:flex; gap:14px; justify-content:center; }
+  .opt-pill {
+    padding:10px 22px; border-radius:100px;
+    font-family:'Poppins',sans-serif; font-size:15px; font-weight:700;
+    letter-spacing:0.04em;
+  }
+  .pill-g { background:rgba(0,230,118,.12); color:var(--green); border:1px solid rgba(0,230,118,.3); }
+  .pill-a { background:rgba(255,179,0,.12); color:var(--amber); border:1px solid rgba(255,179,0,.3); }
+  .pill-b { background:rgba(79,195,247,.12); color:var(--blue);  border:1px solid rgba(79,195,247,.3); }
+
+  /* ══════════════════════════
+     SLIDE 1 — MENÚ 3 OPCIONES
+  ══════════════════════════ */
+  #s1 { flex-direction:column; justify-content:center; padding:56px 80px; gap:16px; }
+  #s1 .title { font-family:'Poppins',sans-serif; font-size:36px; font-weight:900; margin-bottom:8px; line-height:1.1; }
+  .opcion-card {
+    display:flex; align-items:center; gap:22px;
+    padding:20px 26px; border-radius:16px;
+    border:1px solid rgba(255,255,255,0.06);
+    cursor:pointer; transition:all 0.2s; position:relative; overflow:hidden;
+  }
+  .opcion-card::before {
+    content:''; position:absolute; left:0;top:0;bottom:0;
+    width:4px; border-radius:4px 0 0 4px;
+  }
+  .oc-green { background:rgba(0,230,118,0.05); }
+  .oc-green::before { background:var(--green); }
+  .oc-green:hover { background:rgba(0,230,118,0.1); border-color:rgba(0,230,118,0.2); }
+  .oc-amber { background:rgba(255,179,0,0.05); }
+  .oc-amber::before { background:var(--amber); }
+  .oc-amber:hover { background:rgba(255,179,0,0.1); border-color:rgba(255,179,0,0.2); }
+  .oc-blue { background:rgba(79,195,247,0.05); }
+  .oc-blue::before { background:var(--blue); }
+  .oc-blue:hover { background:rgba(79,195,247,0.1); border-color:rgba(79,195,247,0.2); }
+  .oc-emoji { font-size:32px; flex-shrink:0; }
+  .oc-info { flex:1; }
+  .oc-name { font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; color:#fff; margin-bottom:3px; }
+  .oc-desc { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.4; }
+  .oc-arrow { font-size:20px; color:rgba(255,255,255,0.2); }
+
+  /* ══════════════════════════
+     SLIDE 2 — RENTA VARIABLE (CEDEARs)
+  ══════════════════════════ */
+  #s2 { flex-direction:column; justify-content:center; padding:48px 64px; }
+  #s2 .title { font-family:'Poppins',sans-serif; font-size:32px; font-weight:900; color:var(--green); margin-bottom:4px; }
+  #s2 .sub { font-size:14px; color:rgba(255,255,255,0.4); margin-bottom:26px; }
+  #s2 .explain {
+    padding:14px 18px; background:rgba(0,230,118,0.06);
+    border:1px solid rgba(0,230,118,0.15); border-radius:12px;
+    font-size:14px; color:rgba(255,255,255,0.7); line-height:1.6; margin-bottom:22px;
+  }
+  #s2 .explain strong { color:var(--green); }
+  .stock-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+  .stock-card {
+    background:rgba(0,230,118,0.05); border:1px solid rgba(0,230,118,0.12);
+    border-radius:13px; padding:16px 10px; text-align:center;
+    cursor:pointer; transition:all 0.2s; position:relative;
+  }
+  .stock-card:hover { background:rgba(0,230,118,0.12); border-color:rgba(0,230,118,0.3); transform:translateY(-2px); }
+  .stock-card.selected { background:rgba(0,230,118,0.18); border-color:var(--green); }
+  .stock-emoji { font-size:28px; margin-bottom:7px; }
+  .stock-ticker { font-family:'Poppins',sans-serif; font-weight:700; font-size:14px; color:var(--green); margin-bottom:3px; }
+  .stock-name { font-size:10px; color:rgba(255,255,255,0.38); line-height:1.3; }
+  .stock-hint { font-size:9px; color:rgba(0,230,118,0.5); margin-top:4px; }
+
+  /* popup info */
+  .info-popup {
+    position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%);
+    background:#1A0028; border:1px solid rgba(0,230,118,0.35);
+    border-radius:10px; padding:12px 14px; width:200px;
+    display:none; z-index:50; text-align:left;
+  }
+  .stock-card.selected .info-popup { display:block; }
+  .info-popup-title { font-family:'Poppins',sans-serif; font-size:12px; font-weight:700; color:var(--green); margin-bottom:5px; }
+  .info-popup-body { font-size:11px; color:rgba(255,255,255,0.65); line-height:1.5; }
+
+  /* ══════════════════════════
+     SLIDE 3 — RENTA FIJA
+  ══════════════════════════ */
+  #s3 { flex-direction:column; justify-content:center; padding:48px 64px; }
+  #s3 .title { font-family:'Poppins',sans-serif; font-size:32px; font-weight:900; color:var(--amber); margin-bottom:4px; }
+  #s3 .sub { font-size:14px; color:rgba(255,255,255,0.4); margin-bottom:24px; }
+  .rf-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .rf-card {
+    padding:22px 24px; border-radius:14px; border:1px solid rgba(255,255,255,0.06);
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .rf-card-uva { background:rgba(255,179,0,0.05); border-color:rgba(255,179,0,0.15); }
+  .rf-card-on  { background:rgba(255,111,0,0.05); border-color:rgba(255,111,0,0.15); }
+  .rf-head { display:flex; align-items:center; gap:10px; }
+  .rf-icon { font-size:26px; }
+  .rf-label { font-family:'Poppins',sans-serif; font-size:16px; font-weight:700; color:#fff; }
+  .rf-sublabel { font-size:11px; color:rgba(255,255,255,0.4); }
+  .rf-desc { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.55; }
+  .rf-yield {
+    display:inline-block; padding:6px 14px; border-radius:100px;
+    font-family:'Poppins',sans-serif; font-size:15px; font-weight:700;
+    background:rgba(255,179,0,0.12); color:var(--amber); border:1px solid rgba(255,179,0,0.25);
+    align-self:flex-start;
+  }
+  .on-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .on-chip {
+    padding:4px 10px; border-radius:6px;
+    font-family:'Poppins',sans-serif; font-size:11px; font-weight:700;
+    background:rgba(255,111,0,0.1); color:#FF8C00; border:1px solid rgba(255,111,0,0.2);
+    cursor:pointer; transition:all 0.15s;
+  }
+  .on-chip:hover { background:rgba(255,111,0,0.2); }
+  .on-chip.selected { background:rgba(255,111,0,0.25); border-color:rgba(255,111,0,0.5); }
+
+  /* ON popup */
+  .on-info-box {
+    padding:12px 16px; border-radius:10px;
+    background:rgba(255,111,0,0.06); border:1px solid rgba(255,111,0,0.2);
+    font-size:12px; color:rgba(255,255,255,0.65); line-height:1.55;
+    min-height:48px; transition:all 0.2s;
+  }
+  .on-info-box strong { color:#FF8C00; }
+
+  /* ══════════════════════════
+     SLIDE 4 — CRIPTO
+  ══════════════════════════ */
+  #s4 { flex-direction:column; justify-content:center; padding:48px 64px; }
+  #s4 .title { font-family:'Poppins',sans-serif; font-size:32px; font-weight:900; color:var(--blue); margin-bottom:4px; }
+  #s4 .sub { font-size:14px; color:rgba(255,255,255,0.4); margin-bottom:24px; }
+  .crypto-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .crypto-card {
+    padding:26px 28px; border-radius:14px; border:1px solid rgba(255,255,255,0.06);
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .cc-btc { background:rgba(247,147,26,0.05); border-color:rgba(247,147,26,0.2); }
+  .cc-usdt { background:rgba(79,195,247,0.05); border-color:rgba(79,195,247,0.2); }
+  .cc-icon { font-size:40px; }
+  .cc-name { font-family:'Poppins',sans-serif; font-size:22px; font-weight:900; }
+  .cc-name-btc { color:#F7931A; }
+  .cc-name-usdt { color:var(--blue); }
+  .cc-desc { font-size:13px; color:rgba(255,255,255,0.55); line-height:1.6; }
+  .cc-highlight {
+    padding:10px 16px; border-radius:10px;
+    font-family:'Poppins',sans-serif; font-size:14px; font-weight:700;
+    line-height:1.4;
+  }
+  .cc-hl-btc { background:rgba(247,147,26,0.1); color:#F7931A; border:1px solid rgba(247,147,26,0.2); }
+  .cc-hl-usdt { background:rgba(79,195,247,0.1); color:var(--blue); border:1px solid rgba(79,195,247,0.2); }
+
+  /* ══════════════════════════
+     SLIDE 5 — CIERRE
+  ══════════════════════════ */
+  #s5 { flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:60px 100px; }
+  #s5 .close-title { font-family:'Poppins',sans-serif; font-size:38px; font-weight:900; line-height:1.15; margin-bottom:16px; }
+  #s5 .close-title span { color:var(--flox); }
+  #s5 .close-sub { font-size:16px; color:rgba(255,255,255,0.5); margin-bottom:36px; line-height:1.6; }
+  .cta-box {
+    padding:16px 32px; border-radius:14px;
+    background:linear-gradient(135deg, rgba(116,36,245,0.2), rgba(187,88,255,0.15));
+    border:1px solid rgba(187,88,255,0.35);
+    font-family:'Poppins',sans-serif; font-size:17px; font-weight:700; color:var(--flox);
+    margin-bottom:24px;
+  }
+  #s5 .disclaimer { font-size:11px; color:rgba(255,255,255,0.2); line-height:1.6; max-width:620px; }
+
+  /* ══════════════════════════
+     CONTROLES
+  ══════════════════════════ */
+  .controls {
+    position:fixed; bottom:0; left:0; right:0;
+    background:rgba(0,0,0,0.92); backdrop-filter:blur(12px);
+    border-top:1px solid rgba(116,36,245,0.25);
+    padding:10px 20px;
+    display:flex; align-items:center; gap:12px; z-index:200;
+  }
+  .ctrl-btn {
+    padding:8px 22px; border:none; border-radius:8px;
+    font-family:'Poppins',sans-serif; font-size:13px; font-weight:700; cursor:pointer;
+    transition:all 0.15s;
+  }
+  .ctrl-btn:active { transform:scale(0.96); }
+  .btn-prev { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.5); }
+  .btn-next { background:linear-gradient(135deg,var(--violeta),var(--flox)); color:#fff; }
+  .dots { display:flex; gap:6px; flex:1; justify-content:center; }
+  .dot {
+    width:8px; height:8px; border-radius:50%;
+    background:rgba(255,255,255,0.15); cursor:pointer; transition:all 0.2s;
+  }
+  .dot.active { background:var(--flox); width:24px; border-radius:4px; }
+  .slide-lbl { font-size:12px; color:rgba(255,255,255,0.3); white-space:nowrap; font-family:'Poppins',sans-serif; }
+  .btn-fs {
+    padding:7px 14px; border:1px solid rgba(0,230,118,0.35); border-radius:8px;
+    background:transparent; color:var(--green);
+    font-family:'Poppins',sans-serif; font-size:11px; font-weight:700; cursor:pointer;
+    letter-spacing:0.05em; text-transform:uppercase;
+  }
+  .btn-fs:hover { background:rgba(0,230,118,0.08); }
+
+  body.presenting .controls { display:none; }
+</style>
+</head>
+<body>
+
+<!-- ══ S0 PORTADA ══ -->
+<div class="slide active" id="s0">
+  <div class="grid-lines"></div><div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="eyebrow anim">Invertí en Conocimiento · 2025</div>
+  <div class="big anim">$100.000</div>
+  <div class="sub anim">¿Qué podés hacer con esta plata en Argentina?</div>
+  <div class="opt-row anim">
+    <span class="opt-pill pill-g">🟢 Renta Variable</span>
+    <span class="opt-pill pill-a">🟡 Renta Fija</span>
+    <span class="opt-pill pill-b">🔵 Criptoactivos</span>
+  </div>
+  <div class="marca">@invertienconocimiento</div>
+</div>
+
+<!-- ══ S1 MENÚ ══ -->
+<div class="slide" id="s1">
+  <div class="grid-lines"></div><div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="eyebrow anim">Tres caminos posibles</div>
+  <div class="title anim">¿Cuál es tu perfil?</div>
+  <div class="opcion-card oc-green anim" onclick="goTo(2)">
+    <div class="oc-emoji">🟢</div>
+    <div class="oc-info">
+      <div class="oc-name">Renta Variable — CEDEARs</div>
+      <div class="oc-desc">Querés invertir en las empresas más grandes del mundo desde Argentina, con cobertura cambiaria automática.</div>
+    </div>
+    <div class="oc-arrow">›</div>
+  </div>
+  <div class="opcion-card oc-amber anim" onclick="goTo(3)">
+    <div class="oc-emoji">🟡</div>
+    <div class="oc-info">
+      <div class="oc-name">Renta Fija — UVA y Obligaciones Negociables</div>
+      <div class="oc-desc">Querés algo más previsible: ganarle a la inflación o cobrar renta en dólares de forma periódica.</div>
+    </div>
+    <div class="oc-arrow">›</div>
+  </div>
+  <div class="opcion-card oc-blue anim" onclick="goTo(4)">
+    <div class="oc-emoji">🔵</div>
+    <div class="oc-info">
+      <div class="oc-name">Criptoactivos — BTC y Staking</div>
+      <div class="oc-desc">Querés exposición al mundo crypto: especulación con Bitcoin o tu dólar digital trabajando solo.</div>
+    </div>
+    <div class="oc-arrow">›</div>
+  </div>
+  <div class="marca">@invertienconocimiento</div>
+</div>
+
+<!-- ══ S2 RENTA VARIABLE ══ -->
+<div class="slide" id="s2">
+  <div class="grid-lines"></div><div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="eyebrow anim">Opción 1 · Renta Variable</div>
+  <div class="title anim">CEDEARs</div>
+  <div class="sub anim">Perfil: agresivo · largo plazo · cobertura cambiaria automática</div>
+  <div class="explain anim">
+    Los CEDEARs son certificados que replican acciones del exterior pero se operan <strong>en pesos desde Argentina</strong>. Si el dólar sube, tu inversión sube con él.
+    <br>Tocá cada empresa para ver de qué se trata 👇
+  </div>
+  <div class="stock-grid anim">
+    <div class="stock-card" onclick="toggleStock(this)">
+      <div class="info-popup">
+        <div class="info-popup-title">Meta Platforms</div>
+        <div class="info-popup-body">Dueña de Instagram, Facebook y WhatsApp. Sus ingresos vienen de publicidad digital e IA.</div>
+      </div>
+      <div class="stock-emoji">📘</div>
+      <div class="stock-ticker">META</div>
+      <div class="stock-name">Meta Platforms</div>
+      <div class="stock-hint">tocá para info</div>
+    </div>
+    <div class="stock-card" onclick="toggleStock(this)">
+      <div class="info-popup">
+        <div class="info-popup-title">Microsoft</div>
+        <div class="info-popup-body">Software, nube (Azure) e IA gracias a su alianza con OpenAI. Una de las empresas más grandes del mundo.</div>
+      </div>
+      <div class="stock-emoji">🪟</div>
+      <div class="stock-ticker">MSFT</div>
+      <div class="stock-name">Microsoft</div>
+      <div class="stock-hint">tocá para info</div>
+    </div>
+    <div class="stock-card" onclick="toggleStock(this)">
+      <div class="info-popup">
+        <div class="info-popup-title">Alphabet / Google</div>
+        <div class="info-popup-body">El buscador más usado del mundo + YouTube + Google Cloud. Publicidad e infraestructura digital global.</div>
+      </div>
+      <div class="stock-emoji">🔍</div>
+      <div class="stock-ticker">GOOGL</div>
+      <div class="stock-name">Alphabet / Google</div>
+      <div class="stock-hint">tocá para info</div>
+    </div>
+    <div class="stock-card" onclick="toggleStock(this)">
+      <div class="info-popup">
+        <div class="info-popup-title">Nubank</div>
+        <div class="info-popup-body">El banco digital más grande de Latinoamérica. Fundado en Brasil, creció explosivamente en México y Colombia.</div>
+      </div>
+      <div class="stock-emoji">💜</div>
+      <div class="stock-ticker">NU</div>
+      <div class="stock-name">Nubank</div>
+      <div class="stock-hint">tocá para info</div>
+    </div>
+    <div class="stock-card" onclick="toggleStock(this)">
+      <div class="info-popup">
+        <div class="info-popup-title">Broadcom</div>
+        <div class="info-popup-body">Chips para servidores, redes e IA. Quien controla los semiconductores controla el mundo digital del siglo XXI.</div>
+      </div>
+      <div class="stock-emoji">🔧</div>
+      <div class="stock-ticker">AVGO</div>
+      <div class="stock-name">Broadcom</div>
+      <div class="stock-hint">tocá para info</div>
+    </div>
+  </div>
+  <div class="marca">@invertienconocimiento</div>
+</div>
+
+<!-- ══ S3 RENTA FIJA ══ -->
+<div class="slide" id="s3">
+  <div class="grid-lines"></div><div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="eyebrow anim">Opción 2 · Renta Fija</div>
+  <div class="title anim">UVA y Obligaciones Negociables</div>
+  <div class="sub anim">Perfil: conservador a moderado · previsibilidad · renta en pesos o dólares</div>
+  <div class="rf-grid anim">
+    <div class="rf-card rf-card-uva">
+      <div class="rf-head">
+        <div class="rf-icon">🏦</div>
+        <div>
+          <div class="rf-label">Plazo Fijo UVA</div>
+          <div class="rf-sublabel">En pesos · desde tu banco</div>
+        </div>
+      </div>
+      <div class="rf-desc">Si solo querés ganarle a la inflación sin complicarte. Ajusta por CER (inflación oficial). Lo abrís directo desde el home banking, sin necesidad de broker.</div>
+      <div class="rf-yield">CER + spread anual</div>
+    </div>
+    <div class="rf-card rf-card-on">
+      <div class="rf-head">
+        <div class="rf-icon">💵</div>
+        <div>
+          <div class="rf-label">Obligaciones Negociables</div>
+          <div class="rf-sublabel">En dólares · vía broker</div>
+        </div>
+      </div>
+      <div class="rf-desc">Es prestarle plata a una empresa argentina y que te paguen intereses en dólares. Cupones periódicos. Tocá cada una para ver los detalles:</div>
+      <div class="on-chips">
+        <div class="on-chip" onclick="showON(this,'Vista Energy','VSCRO','Empresa de oil&gas. Rinde por encima del 8% anual en USD. Cupones periódicos.')">Vista · VSCRO</div>
+        <div class="on-chip" onclick="showON(this,'YPF','YM34O','La petrolera estatal argentina. Muy líquida, buen cupón en dólares. Ticker YM34O.')">YPF · YM34O</div>
+        <div class="on-chip" onclick="showON(this,'Pampa Energía','MGCQO','Generadora eléctrica. ON con rendimiento en dólares y buena liquidez en el mercado local.')">Pampa · MGCQO</div>
+        <div class="on-chip" onclick="showON(this,'Telecom','TLCPO','La telco más grande de Argentina. ON con cupón atractivo en USD.')">Telecom · TLCPO</div>
+      </div>
+      <div class="on-info-box" id="onInfoBox">Tocá un ticker para ver el detalle de la ON ☝️</div>
+      <div class="rf-yield">6–8% anual en USD</div>
+    </div>
+  </div>
+  <div class="marca">@invertienconocimiento</div>
+</div>
+
+<!-- ══ S4 CRIPTO ══ -->
+<div class="slide" id="s4">
+  <div class="grid-lines"></div><div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="eyebrow anim">Opción 3 · Criptoactivos</div>
+  <div class="title anim">Bitcoin y Staking</div>
+  <div class="sub anim">Perfil: variable · dos formas muy distintas de entrar al mundo crypto</div>
+  <div class="crypto-grid anim">
+    <div class="crypto-card cc-btc">
+      <div class="cc-icon">₿</div>
+      <div class="cc-name cc-name-btc">Bitcoin</div>
+      <div class="cc-desc">Para el que entiende que esto es largo plazo y puede aguantar la volatilidad. A estos precios, me parece un buen punto de entrada de cara a los próximos años.</div>
+      <div class="cc-highlight cc-hl-btc">⚡ Especulación / largo plazo<br><span style="font-size:12px;font-weight:400;opacity:0.7">Alta volatilidad · alto potencial</span></div>
+    </div>
+    <div class="crypto-card cc-usdt">
+      <div class="cc-icon">💲</div>
+      <div class="cc-name cc-name-usdt">Staking USDT</div>
+      <div class="cc-desc">Si no te animás a la volatilidad de Bitcoin, podés tener tu dólar digital trabajando solo. Plataformas como Nexo te pagan intereses en USDT sin que hagas nada.</div>
+      <div class="cc-highlight cc-hl-usdt">~9% anual en USDT<br><span style="font-size:12px;font-weight:400;opacity:0.7">Como un plazo fijo en dólares 2.0</span></div>
+    </div>
+  </div>
+  <div class="marca">@invertienconocimiento</div>
+</div>
+
+<!-- ══ S5 CIERRE ══ -->
+<div class="slide" id="s5">
+  <div class="grid-lines"></div><div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="close-title anim">Tres opciones reales<br>para que tus pesos <span>no se queden quietos</span></div>
+  <div class="close-sub anim">¿Cuál te interesa más? Dejame en los comentarios.<br>Y si querés profundizar en alguna, suscribite para no perderte el próximo video.</div>
+  <div class="cta-box anim">💬 Comentá ACADEMIA y te mando más info por DM</div>
+  <div class="disclaimer anim">⚖️ Esto no es una recomendación de inversión personalizada. Soy asesor registrado ante la CNV — AP 2583 (Inviu). Analizá tu perfil de riesgo antes de invertir.</div>
+  <div class="marca">@invertienconocimiento</div>
+</div>
+
+<!-- CONTROLES -->
+<div class="controls">
+  <button class="ctrl-btn btn-prev" onclick="navigate(-1)">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <span class="slide-lbl" id="slideLbl"></span>
+  <button class="ctrl-btn btn-next" onclick="navigate(1)">Siguiente →</button>
+  <button class="btn-fs" onclick="toggleFS()">⛶ Pantalla completa</button>
+</div>
+
+<script>
+const LABELS = ['Portada','Tres caminos','Renta Variable','Renta Fija','Cripto','Cierre'];
+const TOTAL = 6;
+let cur = 0;
+
+const dotsEl = document.getElementById('dots');
+LABELS.forEach((_,i) => {
+  const d = document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(i) {
+  document.getElementById('s'+cur).classList.remove('active');
+  document.querySelectorAll('.dot')[cur].classList.remove('active');
+  cur = Math.max(0, Math.min(TOTAL-1, i));
+  document.getElementById('s'+cur).classList.add('active');
+  document.querySelectorAll('.dot')[cur].classList.add('active');
+  document.getElementById('slideLbl').textContent = LABELS[cur];
+  // cerrar popups al cambiar slide
+  document.querySelectorAll('.stock-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelectorAll('.on-chip').forEach(c=>c.classList.remove('selected'));
+}
+function navigate(d){ goTo(cur+d); }
+function toggleFS(){
+  if(!document.fullscreenElement){ document.documentElement.requestFullscreen(); document.body.classList.add('presenting'); }
+  else { document.exitFullscreen(); document.body.classList.remove('presenting'); }
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ') navigate(1);
+  if(e.key==='ArrowLeft') navigate(-1);
+  if(e.key==='f'||e.key==='F') toggleFS();
+  if(e.key==='Escape') document.body.classList.remove('presenting');
+});
+
+// Stock popup
+function toggleStock(el){
+  const wasSelected = el.classList.contains('selected');
+  document.querySelectorAll('.stock-card').forEach(c=>c.classList.remove('selected'));
+  if(!wasSelected) el.classList.add('selected');
+}
+
+// ON info
+function showON(el, name, ticker, desc){
+  document.querySelectorAll('.on-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('onInfoBox').innerHTML =
+    '<strong>'+name+' ('+ticker+')</strong> — '+desc;
+}
+
+document.getElementById('slideLbl').textContent = LABELS[0];
+</script>
+</body>
+</html>
